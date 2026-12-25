@@ -1,0 +1,75 @@
+{
+ "tag": "Lec02-Linear Algebra",
+ "qs": [
+  {
+   "id": "la2_0001",
+   "q": "For each system, find the number of solutions, state whether it is <b>consistent</b> or <b>inconsistent</b>, and describe the two lines geometrically.\n(a) $2x+y=4,\\; x+y=2$\n(b) $2x+2y=4,\\; x+y=2$\n(c) $x+y=4,\\; 2x+2y=6$",
+   "t": [
+    "0"
+   ],
+   "a": [
+    "(a) Exactly one solution $(x,y)=(2,0)$: <b>consistent</b>; the lines intersect at one point.",
+    "(b) Infinitely many solutions: <b>consistent</b>; the two lines coincide. General solution: $x=2-t,\\;y=t$.",
+    "(c) No solution: <b>inconsistent</b>; the lines are parallel (dividing the second by 2 gives $x+y=3$, which contradicts $x+y=4$)."
+   ],
+   "e": "Consistent means at least one solution, so it includes both the unique and the infinite cases."
+  },
+  {
+   "id": "la2_0002",
+   "q": "Solve by <b>Gaussian Elimination</b>.$$\\begin{aligned} x_1-2x_2-6x_3&=12 \\\\ 2x_1+4x_2+12x_3&=-17 \\\\ x_1-4x_2-12x_3&=22 \\end{aligned}$$",
+   "t": [
+    "0"
+   ],
+   "a": [
+    "$$\\left[\\begin{array}{ccc|c} 1 & -2 & -6 & 12 \\\\ 2 & 4 & 12 & -17 \\\\ 1 & -4 & -12 & 22 \\end{array}\\right]$$",
+    "$-2R_1+R_2 \\to R_2$ and $-R_1+R_3 \\to R_3$:$$\\left[\\begin{array}{ccc|c} 1 & -2 & -6 & 12 \\\\ 0 & 8 & 24 & -41 \\\\ 0 & -2 & -6 & 10 \\end{array}\\right]$$",
+    "$R_2/8 \\to R_2$, then $2R_2+R_3 \\to R_3$:$$\\left[\\begin{array}{ccc|c} 1 & -2 & -6 & 12 \\\\ 0 & 1 & 3 & -41/8 \\\\ 0 & 0 & 0 & -1/4 \\end{array}\\right]$$",
+    "The last row means $0=-\\tfrac14$, which is impossible. <b>The system has no solution</b> (inconsistent)."
+   ],
+   "e": "A row of the form [0 0 0 | non-zero] means no solution. You can stop as soon as it appears."
+  },
+  {
+   "id": "la2_0003",
+   "q": "Solve by <b>Gauss-Jordan Elimination</b>, then give two particular solutions.$$\\begin{aligned} x+2y-3z+w&=-2 \\\\ 3x-y-2z-4w&=1 \\\\ 2x+3y-5z+w&=-3 \\end{aligned}$$",
+   "t": [
+    "0"
+   ],
+   "a": [
+    "$$\\left[\\begin{array}{cccc|c} 1 & 2 & -3 & 1 & -2 \\\\ 3 & -1 & -2 & -4 & 1 \\\\ 2 & 3 & -5 & 1 & -3 \\end{array}\\right]$$",
+    "$-3R_1+R_2 \\to R_2$ and $-2R_1+R_3 \\to R_3$:$$\\left[\\begin{array}{cccc|c} 1 & 2 & -3 & 1 & -2 \\\\ 0 & -7 & 7 & -7 & 7 \\\\ 0 & -1 & 1 & -1 & 1 \\end{array}\\right]$$",
+    "$R_2/(-7) \\to R_2$, then $-2R_2+R_1 \\to R_1$ and $R_2+R_3 \\to R_3$:$$\\left[\\begin{array}{cccc|c} 1 & 0 & -1 & -1 & 0 \\\\ 0 & 1 & -1 & 1 & -1 \\\\ 0 & 0 & 0 & 0 & 0 \\end{array}\\right]$$",
+    "Leading variables: $x,y$. Free variables: $z,w$.",
+    "<b>Infinitely many solutions:</b> $x=z+w,\\;y=z-w-1$.",
+    "Examples: $z=0,w=0$ gives $(0,-1,0,0)$; $z=1,w=1$ gives $(2,-1,1,1)$."
+   ],
+   "e": "Order of each solution is $(x,y,z,w)$. Free variables are the ones whose columns have no leading 1; they can take any value."
+  },
+  {
+   "id": "la2_0004",
+   "q": "What condition must $b_1$, $b_2$ and $b_3$ satisfy so that the following system can be solved?$$\\begin{aligned} x_1+x_2+x_3&=b_1 \\\\ x_1+2x_3&=b_2 \\\\ 2x_1+x_2+3x_3&=b_3 \\end{aligned}$$",
+   "t": [
+    "0"
+   ],
+   "a": [
+    "$$\\left[\\begin{array}{ccc|c} 1 & 1 & 1 & b_1 \\\\ 1 & 0 & 2 & b_2 \\\\ 2 & 1 & 3 & b_3 \\end{array}\\right]$$",
+    "$-R_1+R_2 \\to R_2$ and $-2R_1+R_3 \\to R_3$:$$\\left[\\begin{array}{ccc|c} 1 & 1 & 1 & b_1 \\\\ 0 & -1 & 1 & b_2-b_1 \\\\ 0 & -1 & 1 & b_3-2b_1 \\end{array}\\right]$$",
+    "$-R_2 \\to R_2$, then $R_2+R_3 \\to R_3$:$$\\left[\\begin{array}{ccc|c} 1 & 1 & 1 & b_1 \\\\ 0 & 1 & -1 & b_1-b_2 \\\\ 0 & 0 & 0 & b_3-b_2-b_1 \\end{array}\\right]$$",
+    "<b>Condition:</b> $b_3-b_2-b_1=0$, that is $b_3=b_1+b_2$."
+   ],
+   "e": "When the condition holds there are infinitely many solutions ($x_3$ is free); otherwise there is no solution."
+  },
+  {
+   "id": "la2_0005",
+   "q": "Find the values of $k$ and $m$ for which the system has (a) exactly one solution, (b) infinitely many solutions, (c) no solution.$$\\begin{aligned} x+2y&=3 \\\\ 2x+ky&=m \\end{aligned}$$",
+   "t": [
+    "1"
+   ],
+   "a": [
+    "$-2R_1+R_2 \\to R_2$:$$\\left[\\begin{array}{cc|c} 1 & 2 & 3 \\\\ 0 & k-4 & m-6 \\end{array}\\right]$$",
+    "(a) Exactly one solution: $k\\neq 4$ (any $m$).",
+    "(b) Infinitely many solutions: $k=4$ and $m=6$.",
+    "(c) No solution: $k=4$ and $m\\neq 6$."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "tag": "Lec01-Linear Algebra",
+ "qs": [
+  {
+   "id": "la1_0001",
+   "q": "Determine whether each equation is <b>linear</b> or <b>non-linear</b>, and give the reason:\n(a) $x+3\\sqrt{y}=5$\n(b) $x^2+4=2$\n(c) $x+3y-xz=2$\n(d) $y=\\sin x$\n(e) $x+5y-\\sqrt{2}\\,z=1$",
+   "t": [
+    "0"
+   ],
+   "a": [
+    "(a) Non-linear: it contains the root of a variable.",
+    "(b) Non-linear: a variable has power 2.",
+    "(c) Non-linear: it contains a product of two variables ($xz$).",
+    "(d) Non-linear: a variable is the argument of a trigonometric function.",
+    "(e) <b>Linear</b>: all variables have power 1. $\\sqrt{2}$ is only a constant coefficient."
+   ],
+   "e": "The lecture's three properties do not mention products of variables, but a term like $xz$ also makes the equation non-linear."
+  },
+  {
+   "id": "la1_0002",
+   "q": "State whether each matrix is in <b>Reduced Row-Echelon Form</b>, <b>Row-Echelon Form only</b>, or <b>neither</b>. Justify your answer.\n$$A=\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix},\\quad B=\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 2 & 0 \\end{bmatrix}$$$$C=\\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix},\\quad E=\\begin{bmatrix} 1 & 0 & 5 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{bmatrix}$$",
+   "t": [
+    "1"
+   ],
+   "a": [
+    "A: <b>Neither</b>. A zero row is not at the bottom.",
+    "B: <b>Neither</b>. The first non-zero element of row 3 is 2, not a leading 1, and it is not to the right of the leading 1 above it.",
+    "C: <b>Row-Echelon Form only</b>. There are non-zero values above the leading 1s.",
+    "E: <b>Reduced Row-Echelon Form</b>. It is in row-echelon form and every column with a leading 1 has zeros elsewhere."
+   ]
+  },
+  {
+   "id": "la1_0003",
+   "q": "Solve the following linear system using <b>Gaussian Elimination</b>. Write the coefficient matrix and the augmented matrix first.$$\\begin{aligned} 2x_2+x_3&=-8 \\\\ x_1-2x_2-3x_3&=0 \\\\ -x_1+x_2+2x_3&=3 \\end{aligned}$$",
+   "t": [
+    "0"
+   ],
+   "a": [
+    "Coefficient matrix: $$\\begin{bmatrix} 0 & 2 & 1 \\\\ 1 & -2 & -3 \\\\ -1 & 1 & 2 \\end{bmatrix}$$",
+    "Augmented matrix: $$\\left[\\begin{array}{ccc|c} 0 & 2 & 1 & -8 \\\\ 1 & -2 & -3 & 0 \\\\ -1 & 1 & 2 & 3 \\end{array}\\right]$$",
+    "$R_1 \\leftrightarrow R_2$, then $R_1+R_3 \\to R_3$:$$\\left[\\begin{array}{ccc|c} 1 & -2 & -3 & 0 \\\\ 0 & 2 & 1 & -8 \\\\ 0 & -1 & -1 & 3 \\end{array}\\right]$$",
+    "$R_2/2 \\to R_2$, then $R_2+R_3 \\to R_3$:$$\\left[\\begin{array}{ccc|c} 1 & -2 & -3 & 0 \\\\ 0 & 1 & 1/2 & -4 \\\\ 0 & 0 & -1/2 & -1 \\end{array}\\right]$$",
+    "$-2R_3 \\to R_3$ (row-echelon form):$$\\left[\\begin{array}{ccc|c} 1 & -2 & -3 & 0 \\\\ 0 & 1 & 1/2 & -4 \\\\ 0 & 0 & 1 & 2 \\end{array}\\right]$$",
+    "Back substitution: $x_3=2$, $x_2=-4-\\tfrac12(2)=-5$, $x_1=2(-5)+3(2)=-4$.",
+    "<b>Solution:</b> $x_1=-4,\\;x_2=-5,\\;x_3=2$"
+   ],
+   "e": "A leading entry cannot be 0, so rows must be interchanged first. Check the answer by substituting in the original equations."
+  },
+  {
+   "id": "la1_0004",
+   "q": "Solve the following linear system using <b>Gauss-Jordan Elimination</b>.$$\\begin{aligned} x_1+2x_2+3x_3&=9 \\\\ 2x_1-x_2+x_3&=8 \\\\ 3x_1-x_3&=3 \\end{aligned}$$",
+   "t": [
+    "0"
+   ],
+   "a": [
+    "$$\\left[\\begin{array}{ccc|c} 1 & 2 & 3 & 9 \\\\ 2 & -1 & 1 & 8 \\\\ 3 & 0 & -1 & 3 \\end{array}\\right]$$",
+    "$-2R_1+R_2 \\to R_2$ and $-3R_1+R_3 \\to R_3$:$$\\left[\\begin{array}{ccc|c} 1 & 2 & 3 & 9 \\\\ 0 & -5 & -5 & -10 \\\\ 0 & -6 & -10 & -24 \\end{array}\\right]$$",
+    "$R_2/(-5) \\to R_2$:$$\\left[\\begin{array}{ccc|c} 1 & 2 & 3 & 9 \\\\ 0 & 1 & 1 & 2 \\\\ 0 & -6 & -10 & -24 \\end{array}\\right]$$",
+    "$-2R_2+R_1 \\to R_1$ and $6R_2+R_3 \\to R_3$:$$\\left[\\begin{array}{ccc|c} 1 & 0 & 1 & 5 \\\\ 0 & 1 & 1 & 2 \\\\ 0 & 0 & -4 & -12 \\end{array}\\right]$$",
+    "$R_3/(-4) \\to R_3$, then $-R_3+R_1 \\to R_1$ and $-R_3+R_2 \\to R_2$:$$\\left[\\begin{array}{ccc|c} 1 & 0 & 0 & 2 \\\\ 0 & 1 & 0 & -1 \\\\ 0 & 0 & 1 & 3 \\end{array}\\right]$$",
+    "<b>Solution:</b> $x_1=2,\\;x_2=-1,\\;x_3=3$"
+   ]
+  },
+  {
+   "id": "la1_0005",
+   "q": "(a) State the three elementary row operations.\n(b) What is the difference between Gaussian Elimination and Gauss-Jordan Elimination?",
+   "t": [
+    "0"
+   ],
+   "a": [
+    "(a) Multiply a row by a non-zero constant.",
+    "Interchange two rows.",
+    "Add a multiple of one row to another row.",
+    "(b) Gaussian Elimination produces <b>Row-Echelon Form</b> (zeros below each leading 1), then uses back substitution.",
+    "Gauss-Jordan produces <b>Reduced Row-Echelon Form</b> (zeros below and above each leading 1), so the solution is read directly."
+   ]
+  }
+ ]
+}
