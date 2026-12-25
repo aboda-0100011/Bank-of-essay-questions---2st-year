@@ -1,0 +1,112 @@
+{
+"tag": "Lec01-Data Representation",
+"qs": [
+{
+"id": "arc_0001",
+"q": "A 7-segment display has segments labeled as shown. Each digit is represented by 7 bits in the order <b>a b c d e f g</b> (1 = ON, 0 = OFF). Write the representation of the digits <b>2</b>, <b>5</b> and <b>7</b> (7 drawn using three segments).\n<svg viewBox='0 0 120 170' width='140' fill='none' stroke='#000' stroke-width='2' font-size='14' text-anchor='middle'><rect width='100%' height='100%' fill='#fff' stroke='none'/><path d='M35 25H85 M90 30V80 M90 90V140 M35 145H85 M30 90V140 M30 30V80 M35 85H85'/><g fill='#000' stroke='none'><text x='60' y='18'>a</text><text x='103' y='60'>b</text><text x='103' y='120'>c</text><text x='60' y='162'>d</text><text x='17' y='120'>e</text><text x='17' y='60'>f</text><text x='60' y='78'>g</text></g></svg>",
+"t": ["1"],
+"a": ["Digit 2: segments a, b, d, e, g are ON → <b>1101101</b>", "Digit 5: segments a, c, d, f, g are ON → <b>1011011</b>", "Digit 7: segments a, b, c are ON → <b>1110000</b>"],
+"e": "The lecture table lists 7 as 1100000, which turns on only a and b. This looks like a typo; the correct code for a three-segment 7 is 1110000. Confirm with the doctor if needed."
+},
+{
+"id": "arc_0002",
+"q": "Given the 32-bit value `10101001 01001010 10101011 10001100`:\n(a) How many nibbles and bytes does it contain?\n(b) Write it in hexadecimal.\n(c) Identify the most significant byte and the least significant byte.\n(d) Identify the MS-bit and the LS-bit.",
+"t": ["1"],
+"a": ["(a) 32 / 4 = <b>8 nibbles</b>, and 32 / 8 = <b>4 bytes</b>.", "(b) Each nibble is one hex digit: <b>0xA94AAB8C</b>.", "(c) Most significant byte = 10101001 (0xA9). Least significant byte = 10001100 (0x8C).", "(d) MS-bit (leftmost) = <b>1</b>. LS-bit (rightmost) = <b>0</b>."],
+"e": "In the lecture, MSB/LSB can mean most/least significant <b>Bit</b> or <b>Byte</b>. Read the question carefully."
+},
+{
+"id": "arc_0003",
+"q": "Calculate the uncompressed storage required for a 640 × 480 image if it is:\n(a) Binary (monochrome)\n(b) Grayscale\n(c) 24-bit color",
+"t": ["1"],
+"a": ["Number of pixels = 640 × 480 = 307,200 pixels.", "Size in bytes = (pixels × bits per pixel) / 8.", "(a) Binary, 1 bit/pixel: 307,200 / 8 = <b>38,400 bytes</b> = 37.5 KB.", "(b) Grayscale, 8 bits/pixel: <b>307,200 bytes</b> = 300 KB.", "(c) Color, 24 bits/pixel: 307,200 × 3 = <b>921,600 bytes</b> = 921.6 KB (as in the lecture)."],
+"e": "The lecture mixes two units: 300 KB uses 1 KB = 1024 bytes, while 921.6 KB uses 1 KB = 1000 bytes (it equals 900 KB with 1024). Always write the answer in bytes first, then state the unit you used."
+},
+{
+"id": "arc_0004",
+"q": "An uncompressed 1024 × 768 image occupies 2,359,296 bytes. Find the number of bits per pixel, the image type, and the number of possible colors.",
+"t": ["1"],
+"a": ["Number of pixels = 1024 × 768 = 786,432.", "Bits per pixel = (2,359,296 × 8) / 786,432 = <b>24 bits</b>.", "Image type: <b>24-bit color image</b> (8 bits for each of Red, Green, Blue).", "Possible colors = 256 × 256 × 256 = 2<sup>24</sup> = <b>16,777,216</b>."]
+},
+{
+"id": "arc_0005",
+"q": "A video has a resolution of 640 × 480, uses 24-bit color and displays 50 frames per second. Calculate the storage needed for 2 seconds of uncompressed video (ignore sound).",
+"t": ["1"],
+"a": ["Size of one frame = 640 × 480 × 24 / 8 = 921,600 bytes.", "Number of frames = 50 × 2 = 100 frames.", "Total size = 921,600 × 100 = <b>92,160,000 bytes</b> = 92.16 MB (1 MB = 10<sup>6</sup> bytes)."],
+"e": "This is an applied problem combining the image and video slides. A video is a sequence of frames (images) plus synchronized sound tracks; frames flashed quickly give the impression of continuous motion."
+},
+{
+"id": "arc_0006",
+"q": "Given that the ASCII code of 'A' is 65 (decimal), write the string <b>CAB</b> in ASCII, in both binary and hexadecimal. What is the value of the leftmost bit in each byte, and why?",
+"t": ["1"],
+"a": ["Letters are consecutive: A = 65, B = 66, C = 67.", "C = 67 = `01000011` = 0x43", "A = 65 = `01000001` = 0x41", "B = 66 = `01000010` = 0x42", "The leftmost bit is always <b>0</b> because ASCII uses only 7 bits to represent the character, stored in an 8-bit byte."]
+},
+{
+"id": "arc_0007",
+"q": "A text file contains 500 characters.\n(a) Find its size using ASCII, Unicode (2 bytes per character) and UTF-32.\n(b) Why can't ASCII represent Arabic or Chinese text, and how does Unicode solve this?",
+"t": ["1"],
+"a": ["(a) ASCII: 500 × 1 = <b>500 bytes</b>. Unicode: 500 × 2 = <b>1000 bytes</b>. UTF-32: 500 × 4 = <b>2000 bytes</b>.", "(b) ASCII (and EBCDIC) are limited to at most 256 combinations, which is not enough for these character sets.", "Unicode uses 2 bytes per character, allowing 2<sup>16</sup> = 65,536 symbols.", "Trade-off: it needs twice as much space as ASCII for the same number of characters."],
+"e": "The 2-byte description is the lecture's simplified model. Real Unicode goes beyond 65,536 code points (e.g. U+1F603), which UTF-8 and UTF-32 can represent."
+},
+{
+"id": "arc_0008",
+"q": "Encode the character with code point <b>U+1F603</b> using UTF-8. Show your steps and give the result in binary and hexadecimal.",
+"t": ["0"],
+"a": ["U+1F603 lies in the range U+10000 to U+1FFFFF, so it needs <b>4 bytes</b>.", "Template: `11110xxx 10xxxxxx 10xxxxxx 10xxxxxx` (21 data bits).", "Code point as 21 bits: `000 011111 011000 000011`.", "Fill the x positions: <b>11110000 10011111 10011000 10000011</b>", "In hexadecimal: <b>F0 9F 98 83</b>"],
+"e": "Fill the bits starting from the rightmost one, then put 0 in any remaining x positions."
+},
+{
+"id": "arc_0009",
+"q": "Represent the following code in UTF-8, separating the bytes with a space:\n`1110 0111 01 011011 101011`",
+"t": ["0"],
+"a": ["The code has <b>22 bits</b>.", "A 4-byte sequence holds only 21 data bits, so <b>5 bytes</b> are needed (26 data bits).", "Template: `111110xx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx`", "Pad with 4 zeros on the left and split as 2-6-6-6-6: `00 001110 011101 011011 101011`", "Result: <b>11111000 10001110 10011101 10011011 10101011</b>"],
+"e": "Data bits per length: 1 byte = 7, 2 = 11, 3 = 16, 4 = 21, 5 = 26, 6 = 31. The 5 and 6 byte forms follow the lecture; the current UTF-8 standard allows at most 4 bytes."
+},
+{
+"id": "arc_0010",
+"q": "For each byte sequence, state whether it is a correct UTF-8 code. Justify your answer, and if it is correct, find its code point.\n(a) `11000000 10000000 10000000`\n(b) `11100010 10000010 10101100`",
+"t": ["0", "1"],
+"a": ["(a) <b>Not correct</b>: the first byte starts with 110, which means a 2-byte character, but there are two continuation bytes. The third byte starts with 10 and has no leading byte.", "(b) <b>Correct</b>: the first byte starts with 1110 (3 bytes) and is followed by two bytes starting with 10.", "Data bits of (b): `0010 000010 101100`", "Code point = `0010 0000 1010 1100` = <b>U+20AC</b>"],
+"e": "Part (a) is the lecture question; part (b) is added for decoding practice. The number of leading 1s in the first byte gives the total number of bytes (for multi-byte characters)."
+},
+{
+"id": "arc_0011",
+"q": "Represent the 17-bit code `1 00000000 11111111` in UTF-32:\n(a) with the most significant byte on the left\n(b) with the least significant byte on the left\nCan a 33-bit code be represented in UTF-32?",
+"t": ["0", "1"],
+"a": ["UTF-32 stores every character in 4 bytes (32 bits), so pad with zeros on the left.", "(a) <b>00000000 00000001 00000000 11111111</b>", "(b) Reverse the order of the bytes, not the bits: <b>11111111 00000000 00000001 00000000</b>", "A 33-bit code <b>cannot</b> be represented, because it exceeds 32 bits."]
+},
+{
+"id": "arc_0012",
+"q": "State two disadvantages and one advantage of UTF-32. Use the letter <b>A</b> to show why it is not compatible with ASCII.",
+"t": ["1"],
+"a": ["Disadvantage: very wasteful, since every character takes 4 bytes.", "Disadvantage: byte order (endianness) problem.", "Advantage: faster text operations, such as character counting.", "A in ASCII: `01000001` (1 byte).", "A in UTF-32: `00000000 00000000 00000000 01000001` or `01000001 00000000 00000000 00000000`.", "It is not compatible because the size differs, and the extra zero bytes break programs that expect null-terminated strings (00000000 marks the end)."]
+},
+{
+"id": "arc_0013",
+"q": "Define <b>Big Endian</b> and <b>Little Endian</b>, then show in a table how the value `0xA1B2C3D4` is stored starting at address `0x20` in each.",
+"t": ["0"],
+"a": "<b>Big Endian:</b> the most significant byte is stored at the lowest address.\n<b>Little Endian:</b> the least significant byte is stored at the lowest address.\n<svg viewBox='0 0 362 152' width='360' fill='none' stroke='#000' stroke-width='2' font-size='14' text-anchor='middle'><rect width='100%' height='100%' fill='#fff' stroke='none'/><path d='M1 1H361V151H1Z M1 31H361 M1 61H361 M1 91H361 M1 121H361 M121 1V151 M241 1V151'/><g fill='#000' stroke='none'><g font-weight='bold'><text x='61' y='21'>Address</text><text x='181' y='21'>Big Endian</text><text x='301' y='21'>Little Endian</text></g><text x='61' y='51'>0x20</text><text x='181' y='51'>A1</text><text x='301' y='51'>D4</text><text x='61' y='81'>0x21</text><text x='181' y='81'>B2</text><text x='301' y='81'>C3</text><text x='61' y='111'>0x22</text><text x='181' y='111'>C3</text><text x='301' y='111'>B2</text><text x='61' y='141'>0x23</text><text x='181' y='141'>D4</text><text x='301' y='141'>A1</text></g></svg>",
+"e": "Endianness changes the order of bytes only; the bits inside each byte stay the same. Neither type is superior."
+},
+{
+"id": "arc_0014",
+"q": "The 64-bit word `0x1122334455667788` is stored at address 9656 (decimal) in a byte-addressable memory. What is the address of the byte containing `0x22` in:\n(a) a Little Endian computer?\n(b) a Big Endian computer?",
+"t": ["0"],
+"a": ["Bytes from most to least significant: 11 22 33 44 55 66 77 88.", "(a) Little Endian order from address 9656: 88 77 66 55 44 33 22 11. So `0x22` is at 9656 + 6 = <b>9662</b>.", "(b) Big Endian order from address 9656: 11 22 33 44 55 66 77 88. So `0x22` is at 9656 + 1 = <b>9657</b>."],
+"e": "The lecture asks for Little Endian only; part (b) is added for practice."
+},
+{
+"id": "arc_0015",
+"q": "The 32-bit value `0x12345678` is stored at address `0x100`. A program then loads:\n(a) one byte from address `0x100`\n(b) a 16-bit value from address `0x102`\nFind the loaded values on a Little Endian and on a Big Endian machine.",
+"t": ["1"],
+"a": ["Little Endian memory (0x100 to 0x103): 78 56 34 12.", "Big Endian memory (0x100 to 0x103): 12 34 56 78.", "(a) Little Endian: <b>0x78</b>. Big Endian: <b>0x12</b>.", "(b) Little Endian: bytes 34, 12 are read as <b>0x1234</b>. Big Endian: bytes 56, 78 are read as <b>0x5678</b>."],
+"e": "Endianness matters when you store a multi-byte value and then load only part of it. A 16-bit load follows the machine's endianness too."
+},
+{
+"id": "arc_0016",
+"q": "A Big Endian machine sends the 32-bit integer `0x00000102` byte by byte, starting from the lowest address. A Little Endian machine stores the bytes in the order received, without conversion. What value does it read, in hexadecimal and decimal? How is the problem solved?",
+"t": ["1"],
+"a": ["Bytes sent in order: 00 00 01 02.", "The Little Endian machine treats the first byte as the least significant.", "Value read = <b>0x02010000</b> = <b>33,619,968</b>.", "The correct value is 0x00000102 = 258.", "Solution: reverse the order of the 4 bytes (byte swapping), or agree on one byte order for the transferred data."]
+}
+]
+}
